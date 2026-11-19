@@ -1,0 +1,14 @@
+# extra_src_dirs are not recursive: upstream/ stays out.
+[build_info.apps]
+name = "interfacer"
+dir = "."
+include_dirs = ["include"]
+src_dirs = [
+  "src/examples/count",
+  "src/examples/fib",
+  "src/examples/id_server",
+  "src/examples/kfork",
+  "src/examples/master_worker",
+  "src/examples/ping_pong",
+]
+extra_src_dirs = ["src", "src/examples/otp"]
