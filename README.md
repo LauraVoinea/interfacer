@@ -1,11 +1,5 @@
 # interfacer - Erlang process interface checker
 
-`mini_gen_server`, a gen_server with calls and casts only, and the examples, annotated with process interfaces.
-
-## Setting up
-
-Needs Erlang/OTP 28 or later. `make test` runs the tests. The commands at the end of each example run from the repo root after `make`; the Dialyzer ones use the PLT (persistent lookup table) that `make plt` builds. `make plt` writes it to `_build/interfacer.plt` and takes about a minute; `make clean` keeps it, `make distclean` removes it.
-
 ## The source tree
 
 ```
@@ -14,8 +8,7 @@ src/mini_gen_server.erl      gen_server with calls and casts only
 src/examples/otp/            init and beam_lib annotated; upstream/ has the originals
 src/examples/<name>/         paterl examples, each with otp/ and plain/ variants:
                              count, fib, id_server, kfork, master_worker, ping_pong
-test/                        mini_gen_server_tests
-test/data/                   counter, which it runs
+
 .elp.toml                    the ELP project, for eqWAlizer on the examples
 LICENSE.md                   Apache 2.0
 ```
@@ -36,14 +29,7 @@ T names a 0-arity type of the same module. The attributes go before the first fu
 
 Callback modules are checked against their interface through the behaviour's receives: in `mini_gen_server`, `{call, From, Request} -> Mod:handle_call(Request, From, State)` hands the `call` messages to `handle_call/3`.
 
-## Structural server interfaces
-
-A `mini_gen_server` pid is a `pid_of(I)`, just like a pid of a plain Erlang
-process. A process with a handwritten `receive` has the same type as a
-`mini_gen_server` if it accepts the same message shapes and replies as promised.
-For example, a plain process that accepts `{get, From}` and a
-`mini_gen_server` that accepts `{call, From, get}` can offer the same `get`
-operation, however their interfaces and messages differ.
+## gen_server interfaces
 
 The aliases exported by `mini_gen_server` expand to ordinary Erlang
 message types. `ReplyMessage` is the whole message sent to the
@@ -66,7 +52,7 @@ client. For calls made through `mini_gen_server:call/2`, it is
     pid_of(gen_server_in(Request, ReplyMessage, Cast, Info)).
 ```
 
-The three-argument aliases take the reply payload; the four-argument ones
+The three argument aliases take the reply payload; the four-argument ones
 take the whole reply message, and the messages the server receives as they
 are. `from(Payload)` is the `From` of `handle_call/3`.
 
