@@ -6,7 +6,7 @@
 -interface(counter_in).
 
 -export([start_link/1, init/1, handle_call/3, handle_cast/2]).
--export_type([counter_in/0]).
+-export_type([counter_in/0, total/0]).
 
 -type inc() :: {inc}.
 -type get() :: {get}.

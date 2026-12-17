@@ -3,10 +3,6 @@
 %%% and -interface f :: I(). is collected into one -interface([...]) at
 %%% the top.
 %%%
-%%% Ported from paterl's new-use branch, src/examples/interfacer/encoded/master_worker_otp_encoded.erl:
-%%% gen_server replaced by mini_gen_server, and each interface written with
-%%% mini_gen_server:gen_server_in/3.
-%%%
 %%% OTP-style Interfacer version of master_worker.
 %%%
 %%% Master-worker set-up.
@@ -45,8 +41,8 @@
 -type work() :: {work, integer()}.
 
 %%% Interfaces.
--type master_in() :: mini_gen_server:gen_server_in(task(), result(), none()).
--type pool_in() :: mini_gen_server:gen_server_in(run(), result(), none()).
+-type master_in() :: mini_gen_server:gen_server_in(task(), result(), none()) | {reply, result()}.
+-type pool_in() :: mini_gen_server:gen_server_in(run(), result(), none()) | {reply, result()}.
 -type worker_in() :: mini_gen_server:gen_server_in(work(), result(), none()).
 
 %%% No receive loop: the declarations above say which calls and casts are valid.

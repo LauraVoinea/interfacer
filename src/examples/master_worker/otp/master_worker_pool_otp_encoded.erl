@@ -3,16 +3,10 @@
 %%% and -interface f :: I(). is collected into one -interface([...]) at
 %%% the top.
 %%%
-%%% Ported from paterl's new-use branch, src/examples/interfacer/encoded/master_worker_pool_otp_encoded.erl:
-%%% gen_server replaced by mini_gen_server, and the interface written with
-%%% mini_gen_server:gen_server_in/3.
-%%%
 %%% The pool of the one-module-per-participant OTP master_worker example.
 %%%
 %%% This module implements one participant, so the call component of pool_in() is
-%%% the argument type of handle_call/3 directly. Worker results arrive as
-%%% synchronous call replies, taken by mini_gen_server:call/2's own receive,
-%%% so pool_in() lists only the run request.
+%%% the argument type of handle_call/3 directly.
 %%%-------------------------------------------------------------------
 -module(master_worker_pool_otp_encoded).
 -behaviour(mini_gen_server).
@@ -30,7 +24,8 @@
 %%% referred to remotely.
 -type pool_in() :: mini_gen_server:gen_server_in(master_worker_msgs_otp_encoded:run(),
                                                  master_worker_msgs_otp_encoded:result(),
-                                                 none()).
+                                                 none())
+                 | {reply, master_worker_msgs_otp_encoded:result()}.
 
 -type state() :: [].
 

@@ -2,9 +2,6 @@
 %%% ENCODED form: see include/interfacer.hrl. pid(I) is written pid_of(I).
 %%% This module declares no interface, so nothing is hoisted to the top.
 %%%
-%%% Ported from paterl's new-use branch, src/examples/interfacer/encoded/master_worker_roles_otp_encoded.erl:
-%%% gen_server replaced by mini_gen_server.
-%%%
 %%% One-module-per-participant OTP Interfacer version of master_worker.
 %%%
 %%% Master-worker set-up. This module is the launcher and client; the master,
@@ -21,8 +18,7 @@
 %%% kind of process, so the declared endpoint type is established by
 %%% construction.
 %%%
-%%% All communication uses mini_gen_server:call/2. Replies are ordinary
-%%% return values, so no participant needs a client-side interface.
+%%% All communication uses mini_gen_server:call/2.
 %%%-------------------------------------------------------------------
 -module(master_worker_roles_otp_encoded).
 

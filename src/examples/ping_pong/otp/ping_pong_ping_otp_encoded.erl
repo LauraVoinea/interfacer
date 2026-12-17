@@ -9,7 +9,8 @@
 -export_type([ping_in/0]).
 
 -type start() :: {start}.
--type ping_in() :: mini_gen_server:gen_server_in(none(), none(), start()).
+-type ping_in() :: mini_gen_server:gen_server_in(none(), none(), start())
+                 | {reply, ping_pong_pong_otp_encoded:pong()}.
 -type pong_server() :: pid_of(ping_pong_pong_otp_encoded:pong_in()).
 -type state() :: {pong_server(), integer()}.
 

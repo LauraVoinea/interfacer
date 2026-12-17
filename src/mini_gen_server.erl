@@ -57,11 +57,6 @@ again could receive the late reply; `call/2` waits with `infinity`.
 %% Used only by -interface below; exported so that erlc does not warn it is unused.
 -export_type([server_in/0]).
 
-%% How the server loop hands each message of a callback module's interface to a
-%% callback, read by Interfacer: {Tag, Callback, Arity, Positions}, where argument
-%% K of the callback is element nth(K, Positions) of the message.
--dispatch([{call, handle_call, 3, [3, 2]}, {cast, handle_cast, 2, [2]}]).
-
 -interface([{init_it, server_in}, {call, client_in}, {do_start, client_in}]).
 
 
@@ -125,12 +120,11 @@ again could receive the late reply; `call/2` waits with `infinity`.
   | {stop, Reason :: term(), Reply, NewState :: term()}
   | {stop, Reason :: term(), NewState :: term()}.
 
-%% Ordinary Erlang type checkers see from/1 as pid(), so they cannot
-%% infer a Reply parameter from From. Interfacer uses handle_call_result/1 with
-%% the reply type in the declared interface instead.
 -doc "Handles a call, whose reply goes to `From`.".
--callback handle_call(Request :: term(), From :: from(term()), State :: term()) ->
-  handle_call_result(term()).
+-callback handle_call(Request :: term(), From :: from(Reply), State :: term()) ->
+  handle_call_result(Reply)
+  when
+  Reply :: term().
 
 -doc "Handles a cast.".
 -callback handle_cast(Msg :: term(), State :: term()) ->
@@ -268,14 +262,14 @@ terminate(Mod, Reason, State) ->
 -doc "Calls the server, waiting for its reply.".
 -spec call(Server, Request) -> Reply
   when
-  Server :: gen_server_pid(Request, Reply, _) | atom().
+  Server :: pid_of(call_in(Request, {reply, Reply})) | atom().
 call(Server, Request) ->
   call(Server, Request, infinity).
 
 -doc "Calls the server, waiting for its reply up to `Timeout`.".
 -spec call(Server, Request, timeout()) -> Reply
   when
-  Server :: gen_server_pid(Request, Reply, _) | atom().
+  Server :: pid_of(call_in(Request, {reply, Reply})) | atom().
 call(Server, Request, Timeout) ->
   case where(Server) of
     undefined ->
@@ -296,7 +290,7 @@ call(Server, Request, Timeout) ->
   end.
 
 -doc "Casts a message to the server.".
--spec cast(gen_server_pid(_, _, Msg) | atom(), Msg) -> ok.
+-spec cast(pid_of(cast_in(Msg)) | atom(), Msg) -> ok.
 cast(Server, Msg) ->
   case where(Server) of
     undefined -> ok;

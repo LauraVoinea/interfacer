@@ -2,10 +2,6 @@
 %%% ENCODED form: see include/interfacer.hrl. pid(I) is written pid_of(I)
 %%% and each callback module declares its own process interface.
 %%%
-%%% Ported from paterl's new-use branch, src/examples/interfacer/encoded/ping_pong_otp_encoded.erl:
-%%% gen_server replaced by mini_gen_server, and each interface written with
-%%% mini_gen_server:gen_server_in/3.
-%%%
 %%% OTP-style Interfacer version of Savina ping_pong.
 %%%
 %%% Adapted from Savina/pingpong.

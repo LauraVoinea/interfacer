@@ -1,8 +1,7 @@
 %%%-------------------------------------------------------------------
 %%% ENCODED form: see include/interfacer.hrl. pid(I) is written pid_of(I)
 %%% and -interface f :: I(). is collected into one -interface([...]) at
-%%% the top. The proposed notation is in paterl's new-use branch,
-%%% src/examples/interfacer/count_plain.erl.
+%%% the top.
 %%%
 %%% Plain Interfacer version of Savina count.
 %%%
@@ -82,8 +81,8 @@ counter_loop(Total) ->
   end.
 
 %% @doc Counter process exit procedure that flushes potential residual messages.
-%% The after 0 belongs here, as in kfork_plain and ping_pong_plain: without it
-%% the counter blocks on an empty mailbox instead of exiting once drained.
+%% The after 0 belongs here: without it the counter blocks on an empty mailbox
+%% instead of exiting once drained.
 -spec counter_exit() -> ok.
 counter_exit() ->
   receive

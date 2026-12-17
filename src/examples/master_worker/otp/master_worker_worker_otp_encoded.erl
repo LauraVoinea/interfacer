@@ -3,10 +3,6 @@
 %%% and -interface f :: I(). is collected into one -interface([...]) at
 %%% the top.
 %%%
-%%% Ported from paterl's new-use branch, src/examples/interfacer/encoded/master_worker_worker_otp_encoded.erl:
-%%% gen_server replaced by mini_gen_server, and the interface written with
-%%% mini_gen_server:gen_server_in/3.
-%%%
 %%% The worker of the OTP master_worker example.
 %%%-------------------------------------------------------------------
 -module(master_worker_worker_otp_encoded).

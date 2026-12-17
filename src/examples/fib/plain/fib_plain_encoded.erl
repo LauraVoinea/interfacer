@@ -1,8 +1,7 @@
 %%%-------------------------------------------------------------------
 %%% ENCODED form: see include/interfacer.hrl. pid(I) is written pid_of(I)
 %%% and -interface f :: I(). is collected into one -interface([...]) at
-%%% the top. The proposed notation is in paterl's new-use branch,
-%%% src/examples/interfacer/fib_plain.erl.
+%%% the top.
 %%%
 %%% Plain Interfacer version of Savina fib.
 %%%

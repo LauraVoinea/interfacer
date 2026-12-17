@@ -1,17 +1,13 @@
 %%%-------------------------------------------------------------------
 %%% ENCODED form: see include/interfacer.hrl. pid(I) is written pid_of(I)
 %%% and -interface f :: I(). is collected into one -interface([...]) at
-%%% the top. The proposed notation is in paterl's new-use branch,
-%%% src/examples/interfacer/ping_pong_plain.erl.
+%%% the top.
 %%%
 %%% Plain Interfacer version of Savina ping_pong.
 %%%
 %%% Adapted from Savina/pingpong.
 %%% Two actors repeatedly send and reply to Ping messages. A ping count is
 %%% maintained and, once exhausted, causes the system to terminate.
-%%%
-%%% Compared with the Mailboxer example, this file keeps the message and
-%%% checks tag and payload conformance, not message ordering.
 %%%-------------------------------------------------------------------
 -module(ping_pong_plain_encoded).
 

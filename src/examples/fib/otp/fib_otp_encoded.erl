@@ -3,10 +3,6 @@
 %%% and -interface f :: I(). is collected into one -interface([...]) at
 %%% the top.
 %%%
-%%% Ported from paterl's new-use branch, src/examples/interfacer/encoded/fib_otp_encoded.erl:
-%%% gen_server replaced by mini_gen_server, and the interface written with
-%%% mini_gen_server:gen_server_in/3.
-%%%
 %%% OTP-style Interfacer version of Savina fib.
 %%%
 %%% Adapted from Savina/fib.
@@ -31,7 +27,7 @@
 -type resp() :: {resp, integer()}.
 
 %%% Interfaces.
--type fib_in() :: mini_gen_server:gen_server_in(req(), resp(), none()).
+-type fib_in() :: mini_gen_server:gen_server_in(req(), resp(), none()) | {reply, resp()}.
 
 %%% No receive loop: the declarations above say which calls and casts are valid.
 

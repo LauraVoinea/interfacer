@@ -6,7 +6,7 @@
 -interface(pong_in).
 
 -export([start_link/0, init/1, handle_call/3, handle_cast/2]).
--export_type([pong_in/0]).
+-export_type([pong_in/0, pong/0]).
 
 -type ping() :: {ping}.
 -type pong() :: {pong}.

@@ -1,16 +1,13 @@
 %%%-------------------------------------------------------------------
 %%% ENCODED form: see include/interfacer.hrl. pid(I) is written pid_of(I)
 %%% and -interface f :: I(). is collected into one -interface([...]) at
-%%% the top. The proposed notation is in paterl's new-use branch,
-%%% src/examples/interfacer/id_server_plain.erl.
+%%% the top.
 %%%
 %%% Erlang requires user-defined attributes to
 %%% precede every function definition, and -spec is a special case exempt from
 %%% that rule, so an encoded declaration cannot stand beside its function. Were
 %%% -interface added to the language it should be given -spec's exemption, or
 %%% every declaration ends up separated from its subject.
-%%%
-%%% Plain Interfacer version of id_server.erl.
 %%%
 %%% Adapted from the Codebeam id_server_demo.
 %%%
@@ -71,14 +68,6 @@
 %% The id_server_in declaration above is the interface this process is checked
 %% against. Interfacer checks both receive clauses against that declared
 %% interface.
-%%
-%% On the form of the declaration. It names its function for the same reason
-%% -spec does: Erlang attributes are not bound to the form that follows them, so
-%% the subject has to be written out.
-%% The separator is :: rather than :, as in -spec and -type, because m:t() is
-%% already remote type reference syntax in Erlang; writing id_server:id_server_in()
-%% would read as "the type id_server_in() exported by module id_server", which is
-%% the wrong parse and a form that appears elsewhere in these examples.
 
 %% @doc Server waits for an initial value before serving get requests.
 -spec id_server() -> no_return().

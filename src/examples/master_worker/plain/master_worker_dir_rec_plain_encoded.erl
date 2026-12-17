@@ -1,20 +1,11 @@
 %%%-------------------------------------------------------------------
 %%% ENCODED form: see include/interfacer.hrl. pid(I) is written pid_of(I)
 %%% and -interface f :: I(). is collected into one -interface([...]) at
-%%% the top. The proposed notation is in paterl's new-use branch,
-%%% src/examples/interfacer/master_worker_dir_rec_plain.erl.
+%%% the top.
 %%%
 %%% Plain Interfacer version of master_worker_dir_rec.
 %%%
-%%% There is no OTP counterpart to this file. The direct-recursion distinction
-%%% does not survive the translation, since under gen_server the loop is OTP's,
-%%% so the OTP version differed from master_worker_otp only in inlining one
-%%% helper. It is kept only in the plain form, where the distinction is real.
-%%%
 %%% Master-worker set-up.
-%%%
-%%% This variant keeps the direct-recursive master from the Mailboxer
-%%% example while replacing the behavioural annotations with Interfacer
 %%%-------------------------------------------------------------------
 -module(master_worker_dir_rec_plain_encoded).
 

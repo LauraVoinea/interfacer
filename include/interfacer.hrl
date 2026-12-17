@@ -31,14 +31,6 @@
 %%%   -interface([{F, A, T}]).           processes running F/A only
 %%%   -registered_interface([{N, T}]).   the process registered as N
 %%%
-%%% and, in a behaviour that hands messages to callbacks, such as
-%%% mini_gen_server:
-%%%
-%%%   -dispatch([{Tag, Callback, Arity, Positions}]).
-%%%                                      a message tagged Tag goes to Callback,
-%%%                                      whose argument K is element
-%%%                                      lists:nth(K, Positions) of the message
-%%%
 %%% T names a 0-arity type declared in the same module. The attributes go
 %%% before the first function.
 

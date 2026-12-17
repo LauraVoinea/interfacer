@@ -3,13 +3,6 @@
 %%% and -interface f :: I(). is collected into one -interface([...]) at
 %%% the top.
 %%%
-%%% gen_server replaced by mini_gen_server, and the interface written with
-%%% mini_gen_server:gen_server_in/3.
-%%%
-%%% mini_gen_server version of id_server.erl, using mini_gen_server:cast/2
-%%% for init and mini_gen_server:call/2 for get. Message and interface types
-%%% are exactly those of id_server.erl.
-%%%
 %%% Adapted from the Codebeam id_server_demo.
 %%%
 %%% The module has no receive expression. The place of the receive patterns is
@@ -65,7 +58,7 @@
 
 %% ID server and client.
 -type id_server_in() :: mini_gen_server:gen_server_in(get(), id(), init()).
--type id_client_in() :: id().
+-type id_client_in() :: {reply, id()}.
 
 %%% ----------------------------------------------------------------------------
 %%% Server.

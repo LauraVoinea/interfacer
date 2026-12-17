@@ -3,10 +3,6 @@
 %%% and -interface f :: I(). is collected into one -interface([...]) at
 %%% the top.
 %%%
-%%% Ported from paterl's new-use branch, src/examples/interfacer/encoded/kfork_otp_encoded.erl:
-%%% gen_server replaced by mini_gen_server, and the interface written with
-%%% mini_gen_server:gen_server_in/3.
-%%%
 %%% OTP-style Interfacer version of Savina kfork.
 %%%
 %%% Adapted from Savina/fjthrput.
@@ -28,9 +24,10 @@
 
 %%% Messages.
 -type packet() :: {packet}.
+-type stop() :: {stop}.
 
 %%% Interfaces.
--type actor_in() :: mini_gen_server:gen_server_in(none(), none(), packet()).
+-type actor_in() :: mini_gen_server:gen_server_in(none(), none(), packet() | stop()).
 
 %%% No receive loop: the declarations above say which calls and casts are valid.
 
@@ -44,11 +41,14 @@ init([]) ->
   {ok, []}.
 
 %% @doc Actor callback handling packet requests.
--spec handle_cast(packet(), []) -> {noreply, []}.
+-spec handle_cast(packet() | stop(), []) -> {noreply, []} | {stop, normal, []}.
 handle_cast({packet}, State) ->
   Self = self(),
   format("~p Received packet.~n", [Self]),
-  {noreply, State}.
+  {noreply, State};
+handle_cast({stop}, State) ->
+  format("Actor exited.~n", []),
+  {stop, normal, State}.
 
 %% Defensive fallback: no call is part of actor_in.
 -spec handle_call(term(), mini_gen_server:from(term()), []) ->
@@ -60,6 +60,7 @@ handle_call(Msg, _From, State) ->
 -spec flood(integer(), pid_of(actor_in())) -> ok.
 flood(NumMessages, Actor) ->
   if NumMessages =< 0 ->
+      mini_gen_server:cast(Actor, {stop}),
       ok;
     true ->
       mini_gen_server:cast(Actor, {packet}),

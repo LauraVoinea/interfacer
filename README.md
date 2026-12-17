@@ -31,9 +31,10 @@ LICENSE.md                   Apache 2.0
 | `-interface([T1, T2]).` | the same, for a callback module of two kinds of server: T1 or T2 |
 | `-interface([{F, T}, {G, A, T2}]).` | the processes running F, of any arity, have interface T; those running G/A have T2 |
 | `-registered_interface([{Name, T}]).` | the process registered as Name has interface T; needed to check sends to Name |
-| `-dispatch([{Tag, Callback, Arity, Positions}]).` | in a behaviour: a message tagged Tag goes to Callback, whose argument K is element `lists:nth(K, Positions)` of the message; needed to check callback modules against their interface |
 
 T names a 0-arity type of the same module. The attributes go before the first function.
+
+Callback modules are checked against their interface through the behaviour's receives: in `mini_gen_server`, `{call, From, Request} -> Mod:handle_call(Request, From, State)` hands the `call` messages to `handle_call/3`.
 
 ## Structural server interfaces
 

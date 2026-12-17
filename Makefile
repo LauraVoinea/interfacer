@@ -56,15 +56,15 @@ plt: $(PLT)
 
 ifneq ($(wildcard $(CMD)),)
 examples: compile $(PLT)
-	$(CMD) --plt $(PLT) $(EXAMPLES)/otp/*.erl $(EXAMPLES)/*/otp/*.erl $(EXAMPLES)/*/plain/*.erl
+	$(CMD) --backend dialyzer --plt $(PLT) $(EXAMPLES)/otp/*.erl $(EXAMPLES)/*/otp/*.erl $(EXAMPLES)/*/plain/*.erl
 else
 examples:
 	@echo "make examples needs $(CMD), which is not in this tree"
 endif
 
 diff:
-	-diff -u $(EXAMPLES)/otp/upstream/init.erl $(EXAMPLES)/otp/init_example.erl
-	-diff -u $(EXAMPLES)/otp/upstream/beam_lib.erl $(EXAMPLES)/otp/beam_lib_example.erl
+	@diff -u $(EXAMPLES)/otp/upstream/init.erl $(EXAMPLES)/otp/init_example.erl || [ $$? -eq 1 ]
+	@diff -u $(EXAMPLES)/otp/upstream/beam_lib.erl $(EXAMPLES)/otp/beam_lib_example.erl || [ $$? -eq 1 ]
 
 # Keeps the PLT, which takes a minute to build; distclean removes it too.
 clean:

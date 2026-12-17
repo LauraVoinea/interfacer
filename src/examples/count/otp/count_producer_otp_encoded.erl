@@ -9,7 +9,8 @@
 -export_type([producer_in/0]).
 
 -type inc() :: {inc}.
--type producer_in() :: mini_gen_server:gen_server_in(none(), none(), inc()).
+-type producer_in() :: mini_gen_server:gen_server_in(none(), none(), inc())
+                     | {reply, count_counter_otp_encoded:total()}.
 -type counter() :: pid_of(count_counter_otp_encoded:counter_in()).
 -type state() :: {counter(), integer()}.
 

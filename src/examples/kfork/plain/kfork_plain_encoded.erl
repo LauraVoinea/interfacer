@@ -1,8 +1,7 @@
 %%%-------------------------------------------------------------------
 %%% ENCODED form: see include/interfacer.hrl. pid(I) is written pid_of(I)
 %%% and -interface f :: I(). is collected into one -interface([...]) at
-%%% the top. The proposed notation is in paterl's new-use branch,
-%%% src/examples/interfacer/kfork_plain.erl.
+%%% the top.
 %%%
 %%% Plain Interfacer version of Savina kfork.
 %%%
@@ -50,8 +49,7 @@ actor_loop() ->
 %% @doc Flushes any packets left in the mailbox and exits.
 %% The after 0 belongs here, not in actor_loop/0. With it in the loop the actor
 %% almost always finds an empty mailbox on entry, since main/0 spawns before it
-%% floods, and exits before any packet arrives. ping_pong_plain and
-%% master_worker_plain separate the two for the same reason.
+%% floods, and exits before any packet arrives.
 -spec actor_exit() -> ok.
 actor_exit() ->
   receive

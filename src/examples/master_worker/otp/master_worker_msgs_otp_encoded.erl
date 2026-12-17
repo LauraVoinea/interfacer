@@ -3,8 +3,6 @@
 %%% does not include the header: it declares no interface and holds no
 %%% pid-valued type.
 %%%
-%%% From paterl's new-use branch, src/examples/interfacer/encoded/master_worker_msgs_otp_encoded.erl.
-%%%
 %%% Shared message types for the one-module-per-participant OTP master_worker
 %%% example.
 %%%

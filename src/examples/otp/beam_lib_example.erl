@@ -192,8 +192,8 @@ providing one key for module `t` and another key for all other modules:
 -import(lists, [append/1, delete/2, foreach/2, keysort/2, 
 		member/2, reverse/1, sort/1, splitwith/2]).
 
-%%% Added for Interfacer: the crypto key server's interface, including the reply
-%%% type for each call, and the attributes that assign it.
+%%% Added for Interfacer: the crypto key server's interface and the attributes
+%%% that assign it.
 -include("interfacer.hrl").
 -type key_query() :: {debug_info, mode(), module(), file:filename()}.
 -type crypto_server_in() ::
@@ -1487,7 +1487,7 @@ init([]) ->
 -type calls() :: 'clear_crypto_key_fun'
                | {'crypto_key_fun', _}
                | {'get_crypto_key', _}.
-%% Adapted for Interfacer: From is the reply pid in mini_gen_server.
+
 -doc false.
 -spec handle_call(calls(), mini_gen_server:from(term()), #state{}) ->
         {'noreply', #state{}} |

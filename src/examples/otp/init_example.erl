@@ -253,7 +253,7 @@ error
          get_configfd/1, set_configfd/2]).
 
 -include_lib("kernel/include/file.hrl").
--include("interfacer.hrl"). % Interfacer: defines pid_of/1 for the annotations below.
+-include("interfacer.hrl").
 
 -doc "Current status of init.".
 -type internal_status() :: 'starting' | 'started' | 'stopping'.
@@ -288,9 +288,6 @@ error
 -define(ON_LOAD_HANDLER, init__boot__on_load_handler).
 
 %%% Added for Interfacer: the interfaces and the attributes that assign them.
-%%%
-%%% init is a hand-written server. A request is {From, Request} and the
-%%% answer {init, Reply} goes back to From.
 -type init_call(Request, Reply) :: {pid_of({init, Reply}), Request}.
 -type init_request() ::
         init_call(get_plain_arguments, [binary()])
@@ -725,7 +722,7 @@ halt_string(String, List) ->
 crash(String, List) ->
     halt(halt_string(String, List)).
 
-%% Status is {InternalStatus,ProvidedStatus}. Interfacer adds the boot pid interface to this spec.
+%% Status is {InternalStatus,ProvidedStatus}
 -spec boot_loop(pid_of(boot_in()), state()) -> no_return().
 boot_loop(BootPid, State) ->
     receive
