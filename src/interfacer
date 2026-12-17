@@ -1,0 +1,15 @@
+#!/usr/bin/env escript
+%%! -noshell
+-mode(compile).
+
+main(Args) ->
+  % The tree this script is in, for the code in ebin.
+  Root = filename:dirname(filename:dirname(filename:absname(escript:script_name()))),
+  Ebin = filename:join(Root, "ebin"),
+  case code:add_patha(Ebin) of
+    true ->
+      interfacer:main(Args);
+    {error, bad_directory} ->
+      io:format(standard_error, "interfacer: no ~s, run make first~n", [Ebin]),
+      halt(1)
+  end.

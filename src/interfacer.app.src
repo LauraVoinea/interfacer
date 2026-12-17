@@ -1,0 +1,14 @@
+{application, interfacer, [
+  {description, "Checks the messages between Erlang processes against their declared interfaces"},
+  {vsn, "0.1.0"},
+  {registered, []},
+  {applications, [
+    kernel,
+    stdlib,
+    compiler
+  ]},
+  {env, []},
+  {modules, []},
+  {licenses, ["Apache-2.0"]},
+  {links, []}
+]}.
